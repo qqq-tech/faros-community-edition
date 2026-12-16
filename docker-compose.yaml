@@ -102,8 +102,10 @@ services:
     ports:
       - ${N8N_PORT?}:5678
     depends_on:
-      - faros-db
-      - faros-init
+      faros-db:
+        condition: service_started
+      faros-init:
+        condition: service_completed_successfully
     restart: unless-stopped
     environment:
       DB_TYPE: postgresdb
